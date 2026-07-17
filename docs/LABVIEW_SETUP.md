@@ -62,6 +62,41 @@ C:\Separator\
 
 ## 4. Create the virtual environment
 
+### Automatic setup (recommended)
+
+On the target computer, double-click `C:\Separator\setup_windows.bat`, or run:
+
+```bat
+cd /d C:\Separator
+setup_windows.bat
+```
+
+The script:
+
+1. Checks for the official CPython 3.10 x64 interpreter.
+2. Checks the required project files.
+3. Creates `C:\Separator\venv` on the target computer.
+4. Reuses an existing environment only after validating its Python version and bitness.
+5. Asks before deleting an invalid environment.
+6. Installs the pinned dependencies from `requirements.txt`.
+7. Runs the environment self-test and all unit tests.
+8. Prints the paths required by LabVIEW.
+
+To deliberately delete and rebuild an environment without a confirmation prompt:
+
+```bat
+setup_windows.bat --recreate
+```
+
+Do not copy the `venv` directory from another computer. Python documents
+virtual environments as non-portable because generated scripts contain
+absolute interpreter and environment paths. Copy the project, then run
+`setup_windows.bat` separately on every target computer.
+
+Source: [Python documentation: Creation of virtual environments](https://docs.python.org/3.10/library/venv.html)
+
+### Manual setup
+
 Open Command Prompt:
 
 ```bat

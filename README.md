@@ -17,6 +17,18 @@ Graph-cut detector for tracking a stable liquid phase boundary in grayscale labo
 
 ## Quick verification
 
+On the target Windows computer, run:
+
+```bat
+setup_windows.bat
+```
+
+The script validates Python 3.10 x64, creates the local `venv`, installs the
+pinned dependencies and runs both the environment check and unit tests. Use
+`setup_windows.bat --recreate` only when the environment must be rebuilt.
+
+Equivalent manual commands:
+
 ```bat
 py -3.10-64 -m venv C:\Separator\venv
 C:\Separator\venv\Scripts\python.exe -m pip install -r requirements.txt

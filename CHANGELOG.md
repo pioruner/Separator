@@ -1,5 +1,12 @@
 # Changelog
 
+## Automated Windows environment setup
+
+- Added `setup_windows.bat` for checked creation of the target-local Python
+  3.10 x64 virtual environment, dependency installation and verification.
+- Added safe validation of an existing environment and an explicit
+  `--recreate` mode.
+
 ## Debug ROI fallback
 
 - Made the debug API return the full frame with a thick ROI rectangle whenever

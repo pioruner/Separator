@@ -180,12 +180,22 @@ Pillow is intentionally not a runtime dependency. LabVIEW supplies arrays direct
 
 ## 12. Tests
 
+On each target Windows computer, run `setup_windows.bat` from the project root.
+It checks CPython 3.10 x64, creates or validates the target-local `venv`,
+installs `requirements.txt`, runs the self-test and then runs the unit tests.
+The `--recreate` argument deliberately deletes and rebuilds the environment.
+
+Never deploy a copied `venv`; deploy the source tree and recreate the
+environment on the target. Python virtual environments are not portable and
+contain paths tied to their creation location and base interpreter.
+
 `tests/test_graph_cut.py` contains image-free synthetic tests for:
 
 - detection of a known horizontal interface;
 - flat input buffer with row padding;
 - tuple shape expected by LabVIEW;
 - debug output dimensions;
+- ROI-only debug fallback when no boundary is detected;
 - invalid ROI handling;
 - debug overlay type and shape.
 
