@@ -1,5 +1,11 @@
 # Changelog
 
+## Debug ROI fallback
+
+- Made the debug API return the full frame with a thick ROI rectangle whenever
+  the image and ROI are valid, including when no boundary can be detected.
+- Added a regression test using a uniform ROI with no usable boundary.
+
 ## Environment verification import fix
 
 - Made `scripts/verify_environment.py` resolve the project root itself, so it

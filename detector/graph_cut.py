@@ -194,6 +194,24 @@ def detect_graph_cut(
     )
 
 
+def render_roi_overlay(
+    image: np.ndarray,
+    roi: tuple[int, int, int, int],
+    config: GraphCutConfig | None = None,
+) -> np.ndarray:
+    """Return a grayscale U8 frame with a visible ROI rectangle."""
+    config = config or GraphCutConfig()
+    debug = image.copy()
+    roi_x, roi_y, roi_w, roi_h = validate_roi(debug, *roi)
+    thickness = max(1, min(int(config.debug_roi_thickness), roi_w, roi_h))
+
+    debug[roi_y : roi_y + thickness, roi_x : roi_x + roi_w] = 255
+    debug[roi_y + roi_h - thickness : roi_y + roi_h, roi_x : roi_x + roi_w] = 255
+    debug[roi_y : roi_y + roi_h, roi_x : roi_x + thickness] = 255
+    debug[roi_y : roi_y + roi_h, roi_x + roi_w - thickness : roi_x + roi_w] = 255
+    return debug
+
+
 def render_debug_overlay(
     image: np.ndarray,
     result: DetectionResult,
@@ -201,14 +219,9 @@ def render_debug_overlay(
 ) -> np.ndarray:
     """Return a grayscale U8 frame with ROI, boundary and center marker."""
     config = config or GraphCutConfig()
-    debug = image.copy()
+    debug = render_roi_overlay(image, result.roi, config)
     image_height, image_width = debug.shape
     roi_x, roi_y, roi_w, roi_h = result.roi
-
-    debug[roi_y, roi_x : roi_x + roi_w] = 255
-    debug[roi_y + roi_h - 1, roi_x : roi_x + roi_w] = 255
-    debug[roi_y : roi_y + roi_h, roi_x] = 255
-    debug[roi_y : roi_y + roi_h, roi_x + roi_w - 1] = 255
 
     half_thickness = max(0, config.debug_curve_thickness // 2)
     for x_value, y_value in zip(result.curve_x, result.curve_y):

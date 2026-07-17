@@ -253,6 +253,12 @@ The debug image contains:
 - thick white detected boundary;
 - thick center marker.
 
+For every valid input image and valid ROI, the function returns a full debug
+image with the ROI rectangle even when no boundary is found. In that case
+`valid` is false, and the boundary curve and center marker are not drawn. An
+empty `debug_image` (`[[]]`) is returned only when the image or ROI itself is
+invalid and the ROI cannot be drawn safely.
+
 The debug function converts the complete image to a Python nested list for LabVIEW. This adds copying overhead, so use `detect_level` for normal processing unless target measurements show that permanent debug output is acceptable.
 
 ## 12. Error codes

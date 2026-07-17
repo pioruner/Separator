@@ -46,6 +46,15 @@ class GraphCutTests(unittest.TestCase):
         debug = np.asarray(result[5], dtype=np.uint8)
         self.assertEqual(debug.shape, image.shape)
 
+    def test_debug_api_returns_roi_when_boundary_is_not_found(self):
+        image = np.full((80, 120), 128, dtype=np.uint8)
+        result = detect_level_with_debug(image, 120, 80, 120, 10, 8, 100, 64)
+        self.assertFalse(result[0])
+        debug = np.asarray(result[5], dtype=np.uint8)
+        self.assertEqual(debug.shape, image.shape)
+        self.assertTrue(np.all(debug[8:11, 10:110] == 255))
+        self.assertEqual(debug[40, 60], 128)
+
     def test_invalid_roi_returns_error(self):
         image = synthetic_interface()
         result = detect_level(image, 160, 120, 160, 150, 10, 40, 40)

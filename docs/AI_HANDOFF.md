@@ -124,6 +124,10 @@ Returns one tuple (mapped to a LabVIEW cluster):
 )
 ```
 
+If the image and ROI are valid, `debug_image` always contains the full frame
+and ROI rectangle. This remains true when boundary detection fails; only an
+invalid image or invalid ROI produces the `[[]]` fallback.
+
 The debug call performs a full image-to-list conversion and should be used for setup, diagnostics and logging rather than every production frame unless measured overhead is acceptable.
 
 ## 8. Error codes

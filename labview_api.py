@@ -7,6 +7,8 @@ from detector.graph_cut import (
     DependencyUnavailableError,
     prepare_grayscale_image,
     render_debug_overlay,
+    render_roi_overlay,
+    validate_roi,
 )
 
 
@@ -72,10 +74,20 @@ def detect_level_with_debug(
     roi_h: int,
 ):
     """LabVIEW tuning API: scalar result plus a 2D U8 debug image."""
+    config = GraphCutConfig()
     try:
-        grayscale, result, config = _run_detection(
-            image, width, height, stride, roi_x, roi_y, roi_w, roi_h
+        grayscale = prepare_grayscale_image(image, width, height, stride)
+        roi = validate_roi(
+            grayscale, int(roi_x), int(roi_y), int(roi_w), int(roi_h)
         )
+        roi_debug = render_roi_overlay(grayscale, roi, config)
+    except (TypeError, ValueError) as exc:
+        return False, -1.0, 0.0, int(ErrorCode.INVALID_INPUT), str(exc), [[]]
+    except Exception as exc:
+        return False, -1.0, 0.0, int(ErrorCode.PROCESSING_FAILED), str(exc), [[]]
+
+    try:
+        result = detect_graph_cut(grayscale, roi, config)
         debug = render_debug_overlay(grayscale, result, config)
         return (
             True,
@@ -86,8 +98,8 @@ def detect_level_with_debug(
             debug.tolist(),
         )
     except DependencyUnavailableError as exc:
-        return False, -1.0, 0.0, int(ErrorCode.DEPENDENCY_UNAVAILABLE), str(exc), [[]]
+        return False, -1.0, 0.0, int(ErrorCode.DEPENDENCY_UNAVAILABLE), str(exc), roi_debug.tolist()
     except (TypeError, ValueError) as exc:
-        return False, -1.0, 0.0, int(ErrorCode.INVALID_INPUT), str(exc), [[]]
+        return False, -1.0, 0.0, int(ErrorCode.INVALID_INPUT), str(exc), roi_debug.tolist()
     except Exception as exc:
-        return False, -1.0, 0.0, int(ErrorCode.PROCESSING_FAILED), str(exc), [[]]
+        return False, -1.0, 0.0, int(ErrorCode.PROCESSING_FAILED), str(exc), roi_debug.tolist()
