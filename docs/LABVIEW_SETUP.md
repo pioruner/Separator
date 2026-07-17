@@ -93,6 +93,9 @@ cd /d C:\Separator
 C:\Separator\venv\Scripts\python.exe scripts\verify_environment.py
 ```
 
+The script resolves `C:\Separator` from its own location, so importing
+`labview_api.py` does not depend on the current working directory.
+
 Successful output ends with:
 
 ```text

@@ -1,5 +1,10 @@
 # Changelog
 
+## Environment verification import fix
+
+- Made `scripts/verify_environment.py` resolve the project root itself, so it
+  can import `labview_api.py` when launched by file path on Windows.
+
 ## Graph-cut-only LabVIEW integration
 
 - Removed experimental `edge_dp` and column-baseline implementation from the production tree.

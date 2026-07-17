@@ -2,6 +2,13 @@ from __future__ import annotations
 
 import platform
 import sys
+from pathlib import Path
+
+# A script launched by file path sees scripts/ as its import root. Add the
+# project directory explicitly so labview_api is available from any cwd.
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 import maxflow
 import numpy as np
