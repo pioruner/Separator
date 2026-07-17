@@ -1,0 +1,37 @@
+# Changelog
+
+## Graph-cut-only LabVIEW integration
+
+- Removed experimental `edge_dp` and column-baseline implementation from the production tree.
+- Added stable Python Node API with normal and debug entry points.
+- Changed ROI from fractional experimental defaults to explicit full-frame pixel inputs.
+- Added pinned CPython 3.10 Windows runtime dependencies.
+- Added synthetic unit tests and environment verifier.
+- Added detailed LabVIEW user setup guide and AI/developer handoff.
+- Added Git ignores for camera frames, generated outputs, virtual environments and caches.
+
+## meniscus_tracking_spec1.md (v2 rewrite)
+
+### Added
+- New project framing: primary objective is stable tracking of the same boundary over time, not absolute physical volume reconstruction.
+- Current dual-algorithm strategy documented explicitly:
+  - `graph_cut`
+  - `edge_dp`
+- Validation plan for real liquid pairs (`oil/water`, `kerosene/water`, etc.).
+- Final algorithm selection criteria (stability, failure behavior, latency budget, confidence behavior).
+- Technology direction note: optimization first, language rewrite only if needed.
+- Links to active artifacts (`future_work_plan.md`, benchmark/report files, implementation paths).
+
+### Changed
+- ROI section updated from implicit/static wording to explicit operational policy:
+  - ROI is always installation-specific and configurable.
+  - ROI is not a hardcoded constant of the algorithm.
+  - For integration (including DLL scenarios), ROI must be an input parameter.
+- Current ROI values and tuning rationale rewritten as “current working setup”, not universal defaults.
+
+### Removed / De-prioritized
+- `column_baseline` removed from primary candidate set (kept only as historical/simple baseline in experiments).
+- Older generic stack discussion replaced by current tested architecture and decision flow.
+
+### Notes
+- This rewrite reflects current practical progress and test workflow in the repository, not only initial concept intent.

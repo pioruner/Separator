@@ -1,0 +1,14 @@
+.DS_Store
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+outputs/
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.tif
+*.tiff
+.pytest_cache/
+.coverage
