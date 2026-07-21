@@ -33,7 +33,10 @@ The current repository intentionally contains only `graph_cut`. Historical exper
 
 Development measurements were made on a Mac using local Python, not on the target Windows/LabVIEW computer:
 
-- with `x_stride=4`, the earlier three-frame experiment averaged approximately 28 ms per graph-cut call;
+- with the earlier `x_stride=4`, the three-frame experiment averaged approximately 28 ms per graph-cut call;
+- the current reliability-oriented setting is `x_stride=2`; a five-frame local
+  comparison changed `center_y` by no more than 0.43 px and measured roughly
+  17-67 ms per call, depending on ROI size;
 - on `new1.png`, a camera-specific medium ROI produced `center_y=629.0` and one measured call of approximately 18 ms;
 - the same `new1.png` failed with the old wide/default ROI because strong external illumination gradients dominated the automatic search band.
 
@@ -61,7 +64,9 @@ Processing stages:
 
 5. Find the dominant row-energy region and restrict processing to an automatic Y band around it.
 6. Normalize the high-pass image inside that band.
-7. Subsample columns with `x_stride=4`.
+7. Subsample columns with `x_stride=2`. This is the current
+   reliability-oriented setting; the earlier aggressive value `4` was faster
+   but used only half as many source columns.
 8. Build a four-connected graph:
    - adjacent similar pixels receive high edge capacity;
    - pixels with a large intensity transition receive lower cut cost;

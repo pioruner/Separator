@@ -26,7 +26,7 @@ Main stages:
 2. Slow illumination suppression with Gaussian high-pass normalization.
 3. Vertical transition energy.
 4. Automatic vertical search band.
-5. Sparse-X graph construction (`x_stride=4`).
+5. Sparse-X graph construction (`x_stride=2`).
 6. Max-flow/min-cut through PyMaxflow.
 7. Boundary extraction, smoothing and interpolation.
 8. Median center coordinate from the central ROI region.

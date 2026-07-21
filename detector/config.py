@@ -9,7 +9,7 @@ class GraphCutConfig:
     auto_band_half_fraction: float = 0.22
     minimum_auto_band_half_height: int = 20
     minimum_auto_band_height: int = 40
-    x_stride: int = 4
+    x_stride: int = 2
     seed_band_fraction: float = 0.10
     infinite_capacity: float = 1_000_000.0
     curve_smoothing_sigma: float = 2.0

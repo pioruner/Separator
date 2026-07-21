@@ -1,5 +1,15 @@
 # Changelog
 
+## Denser graph sampling
+
+- Preserved the LabVIEW API and return cluster layouts.
+- Changed internal graph column stride from `4` to `2`, reversing part of the
+  earlier aggressive speed optimization so each graph uses twice as many
+  source columns.
+- Local five-frame checks changed `center_y` by no more than `0.43 px`; measured
+  single-call times ranged from approximately `17 ms` to `67 ms` on the current
+  development machine. Target Windows timing remains to be measured.
+
 ## Quality continuity sensitivity
 
 - Preserved both LabVIEW function signatures and return cluster layouts.
