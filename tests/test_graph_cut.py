@@ -5,7 +5,7 @@ import unittest
 import numpy as np
 
 from detector import GraphCutConfig, detect_graph_cut
-from detector.graph_cut import prepare_grayscale_image, render_debug_overlay
+from detector.graph_cut import _quality_score, prepare_grayscale_image, render_debug_overlay
 from labview_api import ErrorCode, detect_level, detect_level_with_debug
 
 
@@ -67,6 +67,19 @@ class GraphCutTests(unittest.TestCase):
         debug = render_debug_overlay(image, result)
         self.assertEqual(debug.shape, image.shape)
         self.assertEqual(debug.dtype, np.uint8)
+
+    def test_quality_penalizes_localized_curve_excursion(self):
+        score = np.ones((100, 100), dtype=np.float32)
+        flat_curve = np.full(100, 50.0, dtype=np.float32)
+        excursion = flat_curve.copy()
+        excursion[40:50] = np.linspace(50.0, 70.0, 10, dtype=np.float32)
+        excursion[50:60] = np.linspace(70.0, 50.0, 10, dtype=np.float32)
+
+        flat_quality = _quality_score(score, flat_curve, GraphCutConfig())
+        excursion_quality = _quality_score(score, excursion, GraphCutConfig())
+
+        self.assertGreater(flat_quality, excursion_quality)
+        self.assertLess(excursion_quality, 0.9)
 
 
 if __name__ == "__main__":

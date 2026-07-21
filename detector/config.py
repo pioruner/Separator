@@ -15,6 +15,7 @@ class GraphCutConfig:
     curve_smoothing_sigma: float = 2.0
     center_start_fraction: float = 0.35
     center_end_fraction: float = 0.65
+    quality_step_percentile: float = 90.0
     debug_roi_thickness: int = 3
     debug_curve_thickness: int = 3
     debug_marker_size: int = 16

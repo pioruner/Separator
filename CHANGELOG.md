@@ -1,5 +1,13 @@
 # Changelog
 
+## Quality continuity sensitivity
+
+- Preserved both LabVIEW function signatures and return cluster layouts.
+- Changed only the internal continuity component of `quality`: localized curve
+  excursions now affect the 90th-percentile step metric instead of disappearing
+  behind a median dominated by long flat segments.
+- Did not alter graph-cut search, `center_y` or debug rendering.
+
 ## Automated Windows environment setup
 
 - Added `setup_windows.bat` for checked creation of the target-local Python

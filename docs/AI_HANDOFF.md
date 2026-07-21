@@ -76,7 +76,12 @@ The algorithm does not explicitly know whether the selected boundary is the uppe
 
 ## 6. Quality value
 
-`quality` is a diagnostic heuristic in the range `[0, 1]`. It combines local gradient support and boundary continuity. It is not a calibrated probability and must not yet be used as a safety threshold without validation on real phase datasets.
+`quality` is a diagnostic heuristic in the range `[0, 1]`. It combines median
+local gradient support with boundary continuity based on the 90th percentile
+of adjacent curve steps. Using a high percentile makes localized bends visible
+to the metric without penalizing the total height range of a smooth meniscus.
+It is not a calibrated probability and must not yet be used as a safety
+threshold without validation on real phase datasets.
 
 ## 7. Public Python API
 

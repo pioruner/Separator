@@ -54,7 +54,9 @@ Debug API adds:
 debug_image (2D U8)
 ```
 
-`quality` is diagnostic, not a calibrated probability.
+`quality` combines median edge support and a continuity term based on the 90th
+percentile of adjacent curve steps. It is diagnostic, not a calibrated
+probability.
 
 ## Integration files
 

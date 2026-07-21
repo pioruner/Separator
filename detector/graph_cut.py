@@ -141,14 +141,22 @@ def _build_and_solve_graph(normalized: np.ndarray, config: GraphCutConfig) -> np
     return np.interp(full_x, sparse_x, sparse_y).astype(np.float32)
 
 
-def _quality_score(score: np.ndarray, curve_y: np.ndarray) -> float:
+def _quality_score(
+    score: np.ndarray,
+    curve_y: np.ndarray,
+    config: GraphCutConfig,
+) -> float:
     x = np.arange(curve_y.size)
     y = np.clip(np.rint(curve_y).astype(np.int32), 0, score.shape[0] - 1)
     support = float(np.median(score[y, x]))
     reference = float(np.percentile(score, 95)) + 1e-6
     edge_support = float(np.clip(support / reference, 0.0, 1.0))
-    median_step = float(np.median(np.abs(np.diff(curve_y)))) if curve_y.size > 1 else 0.0
-    continuity = 1.0 / (1.0 + median_step)
+    local_step = (
+        float(np.percentile(np.abs(np.diff(curve_y)), config.quality_step_percentile))
+        if curve_y.size > 1
+        else 0.0
+    )
+    continuity = 1.0 / (1.0 + local_step)
     return float(np.clip(0.7 * edge_support + 0.3 * continuity, 0.0, 1.0))
 
 
@@ -183,7 +191,7 @@ def detect_graph_cut(
     if end <= start:
         raise ValueError("invalid center extraction interval")
     center_y = float(np.median(curve_y[start:end]))
-    quality = _quality_score(score[:, :roi_w], curve_in_roi)
+    quality = _quality_score(score[:, :roi_w], curve_in_roi, config)
 
     return DetectionResult(
         center_y=center_y,
